@@ -12,4 +12,14 @@ const validateSignUpData = (req) => {
   }
 };
 
+const validateProfileEditData = (req) => {
+  const allowedEditFields = ["age", "gender", "skills"];
+
+  const isEditAllowed = Object.keys(res.body).every((field) =>
+    allowedEditFields.includes(field),
+  );
+
+  return isEditAllowed;
+};
+
 module.exports = { validateSignUpData };
