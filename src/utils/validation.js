@@ -13,13 +13,13 @@ const validateSignUpData = (req) => {
 };
 
 const validateProfileEditData = (req) => {
-  const allowedEditFields = ["age", "gender", "skills"];
+  const allowedEditFields = ["age", "gender"];
 
-  const isEditAllowed = Object.keys(res.body).every((field) =>
+  const isEditAllowed = Object.keys(req.body).every((field) =>
     allowedEditFields.includes(field),
   );
 
   return isEditAllowed;
 };
 
-module.exports = { validateSignUpData };
+module.exports = { validateSignUpData, validateProfileEditData };
