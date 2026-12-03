@@ -45,12 +45,12 @@ const userschema = new mongoose.Schema({
       values: ["male", "female", "other"],
       message: "{VALUE} is not a valid gender",
     },
-    default: "male",
   },
   skills: {
     type: [String],
   },
 });
+
 
 userschema.methods.getJWT = async function () {
   const user = this;

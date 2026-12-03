@@ -7,13 +7,17 @@ const bcrypt = require("bcrypt");
 authRouter.post("/signup", async (req, res) => {
   try {
     validateSignUpData(req);
-    const { firstName, lastName, emailId, password } = req.body;
+    const { firstName, lastName, emailId, password, age, gender, skills } =
+      req.body;
     const passwordHash = await bcrypt.hash(password, 10);
     const user = new User({
       firstName,
       lastName,
       emailId,
       password: passwordHash,
+      age,
+      gender,
+      skills,
     });
     await user.save();
     res.send("user added succesfully...");
