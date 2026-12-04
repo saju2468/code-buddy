@@ -43,7 +43,7 @@ authRouter.post("/login", async (req, res) => {
 
       res.cookie("token", token, { httpOnly: true });
 
-      res.send("login succesfully..");
+      res.send(user);
     } else {
       throw new Error("password not matching ...  ");
     }
